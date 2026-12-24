@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+@theme {
+  /* MTX Finance–inspired Swiss architectural neutral palette + CORE-D brand signal */
+  --color-void: #0f1114;
+  --color-void-elevated: #17191d;
+  --color-void-surface: #1f2228;
+  --color-ink: #000000;
+  --color-ink-soft: #0b0f2a;
+  --color-paper: #f5f7fa;
+  --color-chalk: #ffffff;
+  --color-white: #ffffff;
+  --color-cloud: #e3e7ed;
+
+  /* Typography neutrals */
+  --color-slate-light: #9ea5b1;
+  --color-slate-dark: #454a52;
+  --color-slate-subtle: #666c75;
+
+  /* Official CORE-D logo spectrum (sampled from CORE-D_d9a1db28.jpg) */
+  --color-blue: #375fe0;
+  --color-sky: #5896f3;
+  --color-ice: #6daff1;
+  --color-indigo: #5e5cf0;
+  --color-violet: #8b51fc;
+  --color-orchid: #ac6ef1;
+
+  /* AA-safe light-surface accent colors */
+  --color-blue-aa: #375fe0;
+  --color-violet-aa: #6e35dc;
+  --color-indigo-aa: #4148c8;
+
+  /* Crisp 1px hairline borders */
+  --color-rule-dark: rgba(255, 255, 255, 0.12);
+  --color-rule-dark-strong: rgba(255, 255, 255, 0.24);
+  --color-rule-light: #e3e7ed;
+  --color-rule-light-strong: #c8cfd9;
+
+  /* Typography */
+  --font-display: "Saira", "IBM Plex Sans", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid type scale */
+  --text-display: clamp(2.5rem, 4.8vw, 4.35rem);
+  --text-h1: clamp(2.1rem, 3.8vw, 3.35rem);
+  --text-h2: clamp(1.7rem, 2.7vw, 2.5rem);
+  --text-h3: clamp(1.2rem, 1.5vw, 1.45rem);
+  --text-lead: clamp(1.0625rem, 1.25vw, 1.2rem);
+  --text-body: 1rem;
+  --text-meta: 0.78125rem;
+
+  /* Motion */
+  --ease-core: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 96px;
+    overflow-x: clip;
+    background-color: #ffffff;
+    color: #000000;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  label,
+  [role="button"],
+  [role="tab"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html[dir="rtl"] {
+    font-family: var(--font-arabic);
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] .font-display {
+    font-family: var(--font-arabic);
+    letter-spacing: 0;
+  }
+
+  body {
+    overflow-x: clip;
+    min-height: 100svh;
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: #ffffff;
+    color: #000000;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue-aa);
+    outline-offset: 2px;
+  }
+
+  .surface-void :focus-visible {
+    outline-color: var(--color-sky);
+  }
+}
+
+/* AA-safe white-text button gradient matching the official CORE-D logo spectrum */
+.bg-signal-gradient {
+  background-image: linear-gradient(115deg, #2f63e0 0%, #5e42eb 52%, #7f3ce6 100%);
+}
+
+.bg-signal-gradient-hover:hover {
+  background-image: linear-gradient(115deg, #2755c9 0%, #5034d9 52%, #6d2cd4 100%);
+}
+
+/* Luminous logo gradient text for dark hero and spotlight surfaces */
+.text-logo-gradient {
+  background-image: linear-gradient(100deg, #6daff1 0%, #5896f3 32%, #8b51fc 74%, #ac6ef1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-signal-gradient-light {
+  background-image: linear-gradient(100deg, #2c52cc 0%, #5b3fd9 52%, #7a2ee0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.type-display {
+  font-size: var(--text-display);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.type-h1 {
+  font-size: var(--text-h1);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+.type-h2 {
+  font-size: var(--text-h2);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+.type-h3 {
+  font-size: var(--text-h3);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+.type-lead {
+  font-size: var(--text-lead);
+  line-height: 1.58;
+}
+
+.type-body {
+  font-size: var(--text-body);
+  line-height: 1.62;
+}
+
+.type-meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.editorial-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3.5vw, 2.5rem);
+}
+
+@keyframes core-square-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-square-1 {
+  animation: core-square-pulse 1.1s var(--ease-core) infinite 0s;
+}
+.animate-square-2 {
+  animation: core-square-pulse 1.1s var(--ease-core) infinite 0.14s;
+}
+.animate-square-3 {
+  animation: core-square-pulse 1.1s var(--ease-core) infinite 0.28s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-square-1,
+  .animate-square-2,
+  .animate-square-3 {
+    animation: none;
+    opacity: 1;
+  }
+}
